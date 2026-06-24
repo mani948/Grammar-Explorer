@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
+from mangum import Mangum
 import io
 
 # Import local modules
@@ -209,6 +210,9 @@ def export_excel(req: GrammarRequest):
         
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Excel export error: {str(e)}")
+
+# Vercel serverless handler (wraps FastAPI ASGI app)
+handler = Mangum(app, lifespan="off")
 
 if __name__ == "__main__":
     import uvicorn
