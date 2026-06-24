@@ -7,7 +7,7 @@ import { LL1TablePage } from './pages/LL1TablePage';
 import { ParseAnimationPage } from './pages/ParseAnimationPage';
 import { ParseTreePage } from './pages/ParseTreePage';
 
-const API_BASE = "http://127.0.0.1:8000";
+const API_BASE = ""; // Relative URL: Vite proxy in dev, Vercel serverless in prod
 
 const DEFAULT_GRAMMAR = "E -> E + T | T\nT -> T * F | F\nF -> ( E ) | id";
 const DEFAULT_TEST_STRING = "id + id * id";
